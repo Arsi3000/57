@@ -6770,6 +6770,28 @@ body[data-sec="coll"] #bottomNav #bnInvDot{ display: none !important; }
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
+/* 4.45: страховка при запуске. Если основной скрипт не разобрался или упал
+   на первой секунде, сверху появляется красная полоса с причиной — так
+   «мёртвый экран» перестаёт быть загадкой. */
+(function(){
+  var shown = false;
+  function bar(txt){
+    if(shown) return; shown = true;
+    try{
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#8a1020;color:#fff;' +
+        'font:12px/1.45 monospace;padding:10px;white-space:pre-wrap;max-height:45vh;overflow:auto';
+      d.textContent = txt;
+      (document.body || document.documentElement).appendChild(d);
+    }catch(e){}
+  }
+  window.addEventListener('error', function(e){
+    if(e && e.message) bar('ОШИБКА ЗАПУСКА: ' + e.message + '\n' + (e.lineno || '') + ':' + (e.colno || ''));
+  });
+  setTimeout(function(){ if(!window.__sr) bar('СКРИПТ НЕ ЗАПУСТИЛСЯ — пришли эту строку в чат'); }, 4000);
+})();
+</script>
+<script>
 (function(){
 'use strict';
 
