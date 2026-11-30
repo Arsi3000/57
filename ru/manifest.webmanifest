@@ -1,0 +1,13 @@
+{
+  "name": "Решатель. Русский язык",
+  "short_name": "Решатель",
+  "description": "Падежи, склонения и части речи для 3–6 класса",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ef",
+  "theme_color": "#f7f4ef",
+  "lang": "ru",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
